@@ -1,62 +1,89 @@
-AI Tutor — Generative AI Learning App
-AI Tutor is a frontend starter for a learning app focused on Generative AI. It provides public landing and account pages, separate learner and administrator workspaces, and an administrator learner-management preview.
+# AI Tutor
 
-Frontend status
-The current frontend is a visual and interaction prototype. It does not call a backend, authenticate users, or save account details. Registration redirects to learner sign-in; sign-in routes to the learner or administrator workspace based on the selected role. The learner-management CRUD screen uses sample records held in React state and resets on refresh.
+AI Tutor is a learning project with a React frontend, a small FastAPI backend, and standalone experiments with generative AI, tokenization, and transformer models.
 
-Run the frontend
-Requirements: Node.js and npm.
+> The frontend is currently a prototype. It is not connected to the backend, and its sign-in, registration, profile, and learning-progress screens do not use live data.
 
-From the repository root:
+## Project structure
 
-cd frontend/genai-frontend
-npm install
+```text
+backend/
+  main.py                 FastAPI demo API
+  LLMDemo.py              Standalone Gemini question-and-answer demo
+  tokenization/           Tokenization experiments and sample data
+  transformerdemo/        Transformer and model experiments
+frontend/
+  genai-frontend/         React and Vite application
+requirements.txt          Python dependencies
+```
+
+## Prerequisites
+
+- Python and pip
+- Node.js 20.19+ or 22.12+, and npm
+
+## Run the frontend
+
+From the repository root, open a terminal and run:
+
+```powershell
+Set-Location frontend\genai-frontend
+npm ci
 npm run dev
-Open the local URL printed by Vite. Useful checks:
+```
 
+Open the local address printed by Vite. Run these optional checks from the same directory:
+
+```powershell
 npm run lint
 npm run build
-Pages and routes
-Route	Page
-/	Public AI Tutor landing page
-/register	Learner registration for students and working professionals
-/login	Learner or administrator sign-in preview
-/admin/login	Administrator sign-in preview
-/learner	Learner home
-/learner/profile	Learner profile preview
-/learner/topics	Generative AI topics
-/learner/progress	Learner progress preview
-/admin	Administrator home
-/admin/learners	Learner records with in-memory create, read, update, and delete
-/admin/topics	Administrator topic preview
-/admin/progress	Administrator progress preview
-/admin/profile	Administrator profile preview
-The learner navigation includes Home, Profile, GenAI, Progress, and Sign out. The administrator navigation includes those sections plus Learners.
+```
 
-Reuse the frontend in another React project
-Copy the frontend/genai-frontend project, or copy its src folder into an existing React + Vite app.
-Keep the shared components in src/components/ and the public, learner, and admin pages in their matching src/pages/ folders.
-If copying into an existing app, merge src/App.jsx, src/App.css, and src/index.css with the existing files, and make sure the app entry point imports App.
-Install the project dependencies with npm install, start Vite with npm run dev, and test the public, learner, and admin routes.
-Customize the GenAI topics, page content, registration fields, and styles for your course or project.
-The route selection currently lives in src/App.jsx and uses browser paths without a routing package. Vite supports direct navigation to these frontend routes in development. When deploying to a static host, configure it to serve index.html for these paths.
+Install frontend dependencies only in `frontend\genai-frontend`.
 
-Suggested next steps for students
-Agree on the learner and administrator workflows and the data each page needs.
-Define FastAPI request and response contracts for registration, sign-in, learner profiles, GenAI content, and progress.
-Add a frontend API client configured with a Vite environment variable such as VITE_API_BASE_URL.
-Replace the preview redirects and in-memory CRUD state with API requests, loading states, and visible error handling.
-Add authenticated route protection and enforce roles in the backend. Do not treat frontend role selection as authorization.
-Never store passwords in frontend code or commit credentials to the repository.
-Project structure
-frontend/genai-frontend/
-  src/
-    components/       Shared brand, icons, and role navigation styles
-    pages/
-      public/         Landing, registration, sign-in, and public navbar
-      learner/        Learner pages and learner navbar
-      admin/          Admin pages, learner CRUD preview, and admin navbar
-    App.jsx           Frontend path-to-page selection
-    App.css           Shared page and responsive styles
-    index.css         Global styles
-For frontend-specific setup and scripts, see frontend/genai-frontend/README.md.
+## Run the backend
+
+Open a second terminal at the repository root:
+
+```powershell
+Set-Location backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r ..\requirements.txt
+python main.py
+```
+
+The API listens on `http://127.0.0.1:2027`. Interactive API documentation is available at `http://127.0.0.1:2027/docs`.
+
+### Demo API routes
+
+| Route | Description |
+| --- | --- |
+| `GET /` | Welcome message |
+| `GET /demo` | Demo message |
+| `GET /ask` | Static sample question and answer |
+| `GET /student` | Sample student record |
+| `GET /students` | Sample list of student records |
+
+These are example endpoints; `/ask` does not call a language model.
+
+## Run the Gemini demo
+
+`backend\LLMDemo.py` is a separate command-line example. Set `GEMINI_API_KEY` in `backend\.env`, then run it from the `backend` directory:
+
+```powershell
+python LLMDemo.py
+```
+
+Keep API keys private and do not commit them to the repository.
+
+## Frontend pages
+
+The frontend includes a public landing page and registration/sign-in previews, learner pages for home, topics, progress, and profile, and administrator pages for learner records, topics, progress, and profile. Learner-management changes are held in browser memory and reset on refresh.
+
+## Development notes
+
+- The frontend and backend currently run independently; no API integration is configured.
+- The frontend install manifest and lockfile are in `frontend\genai-frontend`.
+- Python packages for the project are listed in the repository-root `requirements.txt`.
+- Local virtual environments, `node_modules`, and environment files are ignored by Git.
